@@ -1,5 +1,5 @@
 .wrapper {
-  --background: hsl(10, 79%, 65%);
+  --background: var(--red-500);
   --color: var(--white);
 
   display: flex;

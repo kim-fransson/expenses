@@ -1,0 +1,66 @@
+.wrapper {
+  --heading-color: var(--brown-950);
+  --label-color: var(--brown-400);
+  --value-color: var(--brown-950);
+  --separator-color: var(--red-100);
+
+  padding: 24px 20px;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.heading {
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 130%;
+  color: var(--heading-color);
+}
+
+.separator {
+  height: 2px;
+
+  background: var(--separator-color);
+  border-radius: 1px;
+  margin: 24px 0px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totalGroup {
+  display: flex;
+  flex-direction: column;
+  justify-items: flex-start;
+}
+
+.totalValue {
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 130%;
+
+  color: var(--value-color);
+}
+
+.comparisonGroup {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: end;
+}
+
+.percentage {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 135%;
+
+  color: var(--value-color);
+}
+
+.label {
+  font-size: 0.9375rem;
+  line-height: 135%;
+
+  color: var(--label-color);
+}

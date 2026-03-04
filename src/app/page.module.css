@@ -1,3 +1,15 @@
 .page {
+  display: grid;
+  min-height: 100svh;
   font-family: var(--font-dm-sans);
+  padding: 66px 16px;
+  background: var(--red-100);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  width: 100%;
 }

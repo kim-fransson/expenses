@@ -1,5 +1,3 @@
-import React from "react";
-
 function Logo() {
   return (
     <svg width={60} height={40} viewBox='0 0 60 40' fill='none'>
