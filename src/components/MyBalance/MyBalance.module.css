@@ -11,22 +11,51 @@
   color: var(--color);
   padding: 16px 22px;
   min-height: 6.0625rem;
+
+  @media (min-width: 31.25rem) {
+    padding: 24px 32px;
+    min-height: 7.8125rem;
+    border-radius: 20px;
+  }
+}
+
+.balanceGroup {
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 31.25rem) {
+    gap: 8px;
+  }
 }
 
 .heading {
   font-size: 0.9375rem;
   line-height: 135%;
   font-weight: 400;
+
+  @media (min-width: 31.25rem) {
+    font-size: 1.125rem;
+    line-height: 125%;
+  }
 }
 
 .balance {
   font-weight: 700;
   font-size: 1.5rem;
   line-height: 130%;
+
+  @media (min-width: 31.25rem) {
+    font-size: 2rem;
+  }
 }
 
 .logoWrapper {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  min-width: 60px;
+
+  @media (min-width: 31.25rem) {
+    min-width: 72px;
+  }
 }

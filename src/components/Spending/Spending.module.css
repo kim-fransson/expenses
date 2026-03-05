@@ -7,6 +7,12 @@
   padding: 24px 20px;
   border-radius: 10px;
   background: var(--white);
+
+  @media (min-width: 31.25rem) {
+    padding: 32px 40px;
+
+    border-radius: 20px;
+  }
 }
 
 .heading {
@@ -14,6 +20,10 @@
   font-size: 1.5rem;
   line-height: 130%;
   color: var(--heading-color);
+
+  @media (min-width: 31.25rem) {
+    font-size: 2rem;
+  }
 }
 
 .chart {
@@ -45,6 +55,10 @@
   line-height: 130%;
 
   color: var(--value-color);
+
+  @media (min-width: 31.25rem) {
+    font-size: 3rem;
+  }
 }
 
 .comparisonGroup {
@@ -60,6 +74,11 @@
   line-height: 135%;
 
   color: var(--value-color);
+
+  @media (min-width: 31.25rem) {
+    font-size: 1.125rem;
+    line-height: 125%;
+  }
 }
 
 .label {
@@ -67,4 +86,9 @@
   line-height: 135%;
 
   color: var(--label-color);
+
+  @media (min-width: 31.25rem) {
+    font-size: 1.125rem;
+    line-height: 125%;
+  }
 }

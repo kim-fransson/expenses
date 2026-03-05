@@ -17,7 +17,10 @@
 }
 
 .label {
-  line-height: 135%;
-
+  font-size: 0.75rem;
   fill: var(--label-color);
+
+  @media (min-width: 31.25rem) {
+    font-size: 0.9375rem;
+  }
 }

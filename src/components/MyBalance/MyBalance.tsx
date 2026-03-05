@@ -8,7 +8,7 @@ interface MyBalanceProps {
 function MyBalance({ balance }: MyBalanceProps) {
   return (
     <article className={styles.wrapper}>
-      <div>
+      <div className={styles.balanceGroup}>
         <h2 className={styles.heading}>My balance</h2>
         <p className={styles.balance}>${balance}</p>
       </div>

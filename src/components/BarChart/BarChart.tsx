@@ -77,8 +77,6 @@ function BarChart({ data }: BarChartProps) {
               y={VIEWBOX_HEIGHT}
               textAnchor='middle'
               dominantBaseline='auto'
-              fill='black'
-              fontSize='0.75rem'
             >
               {label}
             </text>
