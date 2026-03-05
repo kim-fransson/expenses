@@ -2,13 +2,19 @@ import React from "react";
 import BarChart from "../BarChart";
 
 import styles from "./Spending.module.css";
+import { DaySpending } from "@/types/data";
 
 interface SpendingProps {
   total: number;
   previousLastMonth: number;
+  lastSevenDays: DaySpending[];
 }
 
-function Spending({ total, previousLastMonth }: SpendingProps) {
+function Spending({
+  total,
+  previousLastMonth,
+  lastSevenDays,
+}: SpendingProps) {
   const percentageChange =
     ((total - previousLastMonth) / previousLastMonth) * 100;
 
@@ -16,8 +22,14 @@ function Spending({ total, previousLastMonth }: SpendingProps) {
     <article className={styles.wrapper}>
       <h2 className={styles.heading}>Spending - Last 7 days</h2>
 
-      <BarChart />
-
+      <div className={styles.chart}>
+        <BarChart
+          data={lastSevenDays.map(({ day, amount }) => ({
+            value: amount,
+            label: day,
+          }))}
+        />
+      </div>
       <div className={styles.separator} role='separator' />
 
       <div className={styles.summary}>

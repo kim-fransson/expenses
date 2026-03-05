@@ -1,0 +1,23 @@
+.wrapper {
+  --bar-color: var(--red-500);
+  --bar-max-color: var(--blue-300);
+  --label-color: var(--brown-400);
+  width: 100%;
+  height: 11.125rem;
+  padding: 12px;
+  overflow: visible;
+}
+
+.bar {
+  fill: var(--bar-color);
+
+  &.max {
+    fill: var(--bar-max-color);
+  }
+}
+
+.label {
+  line-height: 135%;
+
+  fill: var(--label-color);
+}

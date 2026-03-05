@@ -16,6 +16,10 @@
   color: var(--heading-color);
 }
 
+.chart {
+  margin-top: 3.5rem;
+}
+
 .separator {
   height: 2px;
 
