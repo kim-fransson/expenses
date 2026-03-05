@@ -27,24 +27,10 @@ function Spending({
     <article className={styles.wrapper}>
       <h2 className={styles.heading}>Spending - Last 7 days</h2>
 
-      <div className={styles.tabletChart}>
-        <BarChart
-          data={chartData}
-          config={{
-            height: 178,
-            width: 450,
-          }}
-        />
+      <div className={styles.chartWrapper}>
+        <BarChart data={chartData} />
       </div>
-      <div className={styles.mobileChart}>
-        <BarChart
-          data={chartData}
-          config={{
-            height: 174,
-            width: 280,
-          }}
-        />
-      </div>
+
       <div className={styles.separator} role='separator' />
 
       <div className={styles.summary}>

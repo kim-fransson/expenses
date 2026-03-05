@@ -10,23 +10,11 @@ interface BarChartData {
   label: string;
 }
 
-interface BarChartConfig {
-  height: number;
-  width: number;
-}
-
 interface BarChartProps {
   data: BarChartData[];
-  config: BarChartConfig;
 }
 
-const LABEL_GAP = 16;
-
-function BarChart({ data, config }: BarChartProps) {
-  const { height: viewboxHeight, width: viewboxWidth } = config;
-
-  const numberOfBars = data.length;
-  const gridLineWidth = viewboxWidth / numberOfBars;
+function BarChart({ data }: BarChartProps) {
   const maxAmount = _.maxBy(data, (d) => d.value)?.value;
 
   if (!maxAmount) {
@@ -34,62 +22,42 @@ function BarChart({ data, config }: BarChartProps) {
   }
 
   return (
-    <svg
-      viewBox={`0 0 ${viewboxWidth} ${viewboxHeight}`}
-      preserveAspectRatio='none'
-      className={styles.wrapper}
-    >
-      {data.map(({ value, label }, index) => {
-        const padding = gridLineWidth * 0.17;
-        const barWidth = gridLineWidth - padding;
-
-        const height = normalize(
-          value,
-          0,
-          maxAmount,
-          0,
-          viewboxHeight,
-        );
-
-        const x = normalize(
-          index,
-          0,
-          numberOfBars - 1,
-          0,
-          viewboxWidth - barWidth,
-        );
-
-        const y = viewboxHeight - height - 24;
-
-        const labelX = x + barWidth / 2;
+    <div className={styles.wrapper}>
+      {data.map(({ value, label }) => {
+        const height = normalize(value, 0, maxAmount, 0, 100);
 
         return (
-          <g key={label}>
-            <rect
-              className={clsx(
-                styles.bar,
-                value === maxAmount && styles.max,
-              )}
-              x={x}
-              y={y}
-              width={barWidth}
-              height={height}
-              rx='3'
-            />
-
-            <text
-              className={styles.label}
-              x={labelX}
-              y={viewboxHeight}
-              textAnchor='middle'
-              dominantBaseline='auto'
-            >
-              {label}
-            </text>
-          </g>
+          <Bar
+            height={height}
+            key={label}
+            value={value}
+            label={label}
+            color={value === maxAmount ? "blue" : "red"}
+          />
         );
       })}
-    </svg>
+    </div>
+  );
+}
+
+interface BarProps {
+  height: number;
+  value: number;
+  label: string;
+  color: "red" | "blue";
+}
+
+function Bar({ value, label, height, color }: BarProps) {
+  return (
+    <div className={styles.barWrapper}>
+      <div className={styles.barContainer}>
+        <div
+          className={clsx(styles.bar, styles[color])}
+          style={{ height: `${height}%` }}
+        />
+      </div>
+      <span className={styles.label}>{label}</span>
+    </div>
   );
 }
 

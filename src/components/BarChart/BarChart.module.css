@@ -1,24 +1,51 @@
 .wrapper {
-  --bar-color: var(--red-500);
-  --bar-max-color: var(--blue-300);
   --label-color: var(--brown-400);
-  width: 100%;
   height: 11.125rem;
-  padding: 12px;
-  overflow: visible;
+
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 0 12px;
+
+  @media (min-width: 31.25rem) {
+    gap: 16px;
+    padding: 0 4px;
+  }
+}
+
+.barWrapper {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.barContainer {
+  height: 100%;
+  width: 100%;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 .bar {
-  fill: var(--bar-color);
+  width: 100%;
+  background: var(--red-500);
+  max-width: 3.125rem;
+  border-radius: 5px;
 
-  &.max {
-    fill: var(--bar-max-color);
+  &.blue {
+    background: var(--blue-300);
   }
 }
 
 .label {
+  margin-top: 8px;
   font-size: 0.75rem;
-  fill: var(--label-color);
+  color: var(--label-color);
+  text-align: center;
 
   @media (min-width: 31.25rem) {
     font-size: 0.9375rem;

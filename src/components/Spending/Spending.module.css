@@ -1,3 +1,15 @@
+@keyframes slideFromTheRight {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes fadeFromTransparent {
+  from {
+    opacity: 0;
+  }
+}
+
 .wrapper {
   --heading-color: var(--brown-950);
   --label-color: var(--brown-400);
@@ -26,20 +38,11 @@
   }
 }
 
-.mobileChart {
+.chartWrapper {
   margin-top: 3.5rem;
 
   @media (min-width: 31.25rem) {
-    display: none;
-  }
-}
-
-.tabletChart {
-  margin-top: 4rem;
-  display: none;
-
-  @media (min-width: 31.25rem) {
-    display: block;
+    margin-top: 4rem;
   }
 }
 
@@ -64,6 +67,13 @@
   display: flex;
   flex-direction: column;
   justify-items: flex-start;
+
+  .label {
+    animation:
+      slideFromTheRight 1000ms forwards
+        cubic-bezier(0.406, 1.129, 0, 0.927),
+      fadeFromTransparent 2000ms 250ms both;
+  }
 }
 
 .totalValue {
