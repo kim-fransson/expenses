@@ -18,16 +18,31 @@ function Spending({
   const percentageChange =
     ((total - previousLastMonth) / previousLastMonth) * 100;
 
+  const chartData = lastSevenDays.map(({ day, amount }) => ({
+    value: amount,
+    label: day,
+  }));
+
   return (
     <article className={styles.wrapper}>
       <h2 className={styles.heading}>Spending - Last 7 days</h2>
 
-      <div className={styles.chart}>
+      <div className={styles.tabletChart}>
         <BarChart
-          data={lastSevenDays.map(({ day, amount }) => ({
-            value: amount,
-            label: day,
-          }))}
+          data={chartData}
+          config={{
+            height: 178,
+            width: 450,
+          }}
+        />
+      </div>
+      <div className={styles.mobileChart}>
+        <BarChart
+          data={chartData}
+          config={{
+            height: 174,
+            width: 280,
+          }}
         />
       </div>
       <div className={styles.separator} role='separator' />

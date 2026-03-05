@@ -10,17 +10,23 @@ interface BarChartData {
   label: string;
 }
 
-interface BarChartProps {
-  data: BarChartData[];
+interface BarChartConfig {
+  height: number;
+  width: number;
 }
 
-const VIEWBOX_HEIGHT = 174;
-const VIEWBOX_WIDTH = 280;
+interface BarChartProps {
+  data: BarChartData[];
+  config: BarChartConfig;
+}
+
 const LABEL_GAP = 16;
 
-function BarChart({ data }: BarChartProps) {
+function BarChart({ data, config }: BarChartProps) {
+  const { height: viewboxHeight, width: viewboxWidth } = config;
+
   const numberOfBars = data.length;
-  const gridLineWidth = VIEWBOX_WIDTH / numberOfBars;
+  const gridLineWidth = viewboxWidth / numberOfBars;
   const maxAmount = _.maxBy(data, (d) => d.value)?.value;
 
   if (!maxAmount) {
@@ -29,7 +35,7 @@ function BarChart({ data }: BarChartProps) {
 
   return (
     <svg
-      viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
+      viewBox={`0 0 ${viewboxWidth} ${viewboxHeight}`}
       preserveAspectRatio='none'
       className={styles.wrapper}
     >
@@ -42,7 +48,7 @@ function BarChart({ data }: BarChartProps) {
           0,
           maxAmount,
           0,
-          VIEWBOX_HEIGHT,
+          viewboxHeight,
         );
 
         const x = normalize(
@@ -50,10 +56,10 @@ function BarChart({ data }: BarChartProps) {
           0,
           numberOfBars - 1,
           0,
-          VIEWBOX_WIDTH - barWidth,
+          viewboxWidth - barWidth,
         );
 
-        const y = VIEWBOX_HEIGHT - height - LABEL_GAP;
+        const y = viewboxHeight - height - 24;
 
         const labelX = x + barWidth / 2;
 
@@ -74,7 +80,7 @@ function BarChart({ data }: BarChartProps) {
             <text
               className={styles.label}
               x={labelX}
-              y={VIEWBOX_HEIGHT}
+              y={viewboxHeight}
               textAnchor='middle'
               dominantBaseline='auto'
             >
